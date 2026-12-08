@@ -7,8 +7,7 @@ import ru.urfu.appliances.service.AppliancePowerManager;
 public class Main {
     public static void main(String[] args) {
         AppliancePowerManager powerManager = new AppliancePowerManager(2500.0);
-
-        // 1. Обычный запуск
+        
         try {
             powerManager.startAppliance("Стиральная машина", 1800.0, true);
             System.out.println("Успешный запуск. Текущая нагрузка: " + powerManager.getActivePowerWatts() + " Вт");
@@ -16,21 +15,18 @@ public class Main {
             System.out.println("Ошибка: " + e.getMessage());
         }
 
-        // 2. Проверяемое исключение (прибор не готов к работе)
         try {
             powerManager.startAppliance("Холодильник", 300.0, false);
         } catch (ApplianceFaultException e) {
             System.out.println("Обработано проверяемое исключение: " + e.getMessage());
         }
 
-        // 3. Непроверяемое исключение (превышение лимита мощности сети)
         try {
             powerManager.startAppliance("Сушильная машина", 1200.0, true);
         } catch (PowerOverloadException e) {
             System.out.println("Обработано непроверяемое исключение: " + e.getMessage());
         }
 
-        // 4. Стандартные исключения (некорректный аргумент и ошибка парсинга числа)
         try {
             powerManager.startAppliance("", 500.0, true);
         } catch (IllegalArgumentException e) {
