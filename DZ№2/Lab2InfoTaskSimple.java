@@ -1,10 +1,9 @@
-import java.util.Locale;
+
 import java.util.Scanner;
 
 public class Lab2InfoTaskSimple {
 
     public static void main(String[] args) {
-        Locale.setDefault(Locale.US);
         Scanner scanner = new Scanner(System.in);
 
         runMenu(scanner);
@@ -37,6 +36,7 @@ public class Lab2InfoTaskSimple {
                 }
             } else {
                 String text = scanner.nextLine().trim();
+
                 if (text.equalsIgnoreCase("exit")) {
                     isRunning = false;
                 } else {
@@ -97,9 +97,11 @@ public class Lab2InfoTaskSimple {
                 }
             } else {
                 String input = scanner.nextLine().trim();
+
                 if (input.equalsIgnoreCase("exit")) {
                     return null;
                 }
+
                 System.out.println("Ошибка: введите корректное число или 'exit'.");
             }
         }
