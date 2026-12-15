@@ -45,41 +45,17 @@ public class Employer {
     public int hashCode() {
         return Objects.hash(fullName, salary, hireYear, education);
     }
-}
 
-class Developer extends Employer {
-    private String programmingLanguage;
+    public static void main(String[] args) {
+        Employer[] staff = {
+            new Developer("Алексей Смирнов", 150000, 2021, "Высшее", "Java"),
+            new Teacher("Мария Соколова", 80000, 2018, "Высшее педагогическое", "Математика"),
+            new Manager("Дмитрий Волков", 130000, 2019, "Высшее", 3)
+        };
 
-    public Developer(String fullName, double salary, int hireYear, String education, String programmingLanguage) {
-        super(fullName, salary, hireYear, education);
-        this.programmingLanguage = programmingLanguage;
-    }
-
-    @Override
-    public double calculateBonus() {
-        return super.calculateBonus() * 1.5;
-    }
-}
-
-class Teacher extends Employer {
-    private String subject;
-
-    public Teacher(String fullName, double salary, int hireYear, String education, String subject) {
-        super(fullName, salary, hireYear, education);
-        this.subject = subject;
-    }
-}
-
-class Manager extends Employer {
-    private int managedProjectsCount;
-
-    public Manager(String fullName, double salary, int hireYear, String education, int managedProjectsCount) {
-        super(fullName, salary, hireYear, education);
-        this.managedProjectsCount = managedProjectsCount;
-    }
-
-    @Override
-    public double calculateBonus() {
-        return super.calculateBonus() + (managedProjectsCount * 1000);
+        for (Employer emp : staff) {
+            System.out.println(emp.getInfo());
+            System.out.println("Стаж: " + emp.calculateExperience(2026) + " лет, Премия: " + emp.calculateBonus());
+        }
     }
 }
