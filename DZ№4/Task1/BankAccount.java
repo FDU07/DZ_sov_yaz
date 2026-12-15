@@ -9,7 +9,7 @@ public class BankAccount {
         if (balance < 0) {
             throw new IllegalArgumentException("Начальный баланс не может быть отрицательным");
         }
-        this.owner = owner.trim();
+        this.owner = owner;
         this.balance = balance;
     }
 
@@ -34,5 +34,11 @@ public class BankAccount {
 
     public String getAccountInfo() {
         return "Владелец: " + owner + ", Баланс: " + balance;
+    }
+
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("Иван Иванов", 1000.0);
+        account.deposit(500.0).withdraw(200.0);
+        System.out.println(account.getAccountInfo());
     }
 }
